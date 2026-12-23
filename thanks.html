@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お申し込みありがとうございます｜クロスワーク × KENSETSU-X</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="pixel.js"></script>
+</head>
+<body>
+<div class="shell">
+  <header><div class="brand">クロスワーク公式 提携窓口｜KENSETSU-X</div></header>
+  <main class="body">
+    <section class="card done">
+      <svg class="check" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="doneGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#122b50"/><stop offset=".55" stop-color="#174070"/><stop offset="1" stop-color="#17604f"/></linearGradient></defs><circle cx="32" cy="32" r="32" fill="url(#doneGrad)"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1>お申し込みありがとうございます</h1>
+      <p>提携先（TEAM-X／KENSETSU-X）の担当より、ご希望の時間帯にあわせて順次ご連絡いたします。</p>
+      <img class="flow-img" src="thanks-flow.webp" width="1100" height="1072" alt="今後の流れ。1 TEAM-Xの担当からご連絡。2 無料面談で、ご希望や経験をお聞きします。3 条件に合う現場・求人をご案内します。4 面接の日程や条件の交渉をお手伝いします。">
+    </section>
+  </main>
+  <footer>X Mile株式会社（クロスワーク） × TEAM-X株式会社（KENSETSU-X）</footer>
+</div>
+<script>
+// 送信が成功して来たときだけ、成果（Lead）を1回数える。再読み込みや直接アクセスでは数えない
+try {
+  var id = sessionStorage.getItem('leadId');
+  sessionStorage.removeItem('leadId');
+  if (id && typeof fbq === 'function') fbq('track', 'Lead', {}, { eventID: id });
+} catch (e) {}
+</script>
+</body>
+</html>
