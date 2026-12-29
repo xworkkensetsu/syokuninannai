@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>配信停止｜KENSETSU-X</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <header><div class="brand">KENSETSU-X</div></header>
+  <main class="body">
+    <section class="card" id="unsubCard">
+      <div class="head">
+        <div><h2>配信停止のお手続き</h2></div>
+      </div>
+      <form id="unsubForm" novalidate>
+        <p style="margin:0 0 14px; font-size:13.5px; color:#48546a;">
+          配信停止をご希望のメールアドレスをご入力のうえ、「配信を停止する」ボタンを押してください。
+        </p>
+        <div class="field">
+          <label class="lab" for="unsubEmail">メールアドレス<span class="tag">必須</span></label>
+          <input type="email" id="unsubEmail" autocomplete="email" placeholder="example@mail.com" maxlength="254" required>
+          <p class="err" id="unsubErr" role="alert"></p>
+        </div>
+        <p class="send-error" id="unsubSendErr" role="alert" hidden></p>
+        <div class="nav">
+          <button type="submit" class="btn btn-next" id="unsubBtn">配信を停止する</button>
+        </div>
+      </form>
+      <div id="unsubDone" hidden style="padding:24px 16px; text-align:center;">
+        <p style="font-weight:700; font-size:16px; margin:0 0 8px;">配信停止を受け付けました</p>
+        <p style="font-size:13.5px; color:#48546a; margin:0 0 16px;">手続きが完了するまで、行き違いでメールが届く場合がございます。あらかじめご了承ください。</p>
+        <a href="index.html" class="link">トップページへ戻る</a>
+      </div>
+    </section>
+  </main>
+  <footer>X Mile株式会社（クロスワーク） × TEAM-X株式会社（KENSETSU-X）</footer>
+</div>
+<script>
+(function () {
+  var GAS_URL = 'https://script.google.com/a/macros/xmile.co.jp/s/AKfycbz5fW3FPztFwlrH1BUYf1EuRKqPccKlzkGVq3aReu1io-MQnyLX5I6g5xssxmN_H9SVQw/exec';
+  var form = document.getElementById('unsubForm');
+  var email = document.getElementById('unsubEmail');
+  var err = document.getElementById('unsubErr');
+  var sendErr = document.getElementById('unsubSendErr');
+  var btn = document.getElementById('unsubBtn');
+  var done = document.getElementById('unsubDone');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+      err.textContent = v ? 'メールアドレスの形を確認してください' : 'メールアドレスを入力してください';
+      email.setAttribute('aria-invalid', 'true');
+      email.focus();
+      return;
+    }
+    err.textContent = '';
+    email.removeAttribute('aria-invalid');
+    sendErr.hidden = true;
+    btn.disabled = true;
+    btn.textContent = '送信しています…';
+
+    var body = new URLSearchParams();
+    body.append('email', v);
+
+    fetch(GAS_URL, { method: 'POST', mode: 'no-cors', body: body })
+      .then(function () {
+        form.hidden = true;
+        done.hidden = false;
+      })
+      .catch(function () {
+        btn.disabled = false;
+        btn.textContent = '配信を停止する';
+        sendErr.textContent = '通信できませんでした。時間をおいてもう一度お試しください。';
+        sendErr.hidden = false;
+      });
+  });
+})();
+</script>
+</body>
+</html>
