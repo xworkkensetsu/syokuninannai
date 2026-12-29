@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>配信停止｜KENSETSU-X</title>
+<title>SMS配信停止｜KENSETSU-X</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,25 +17,25 @@
   <main class="body">
     <section class="card" id="unsubCard">
       <div class="head">
-        <div><h2>配信停止のお手続き</h2></div>
+        <div><h2>SMS配信停止のお手続き</h2></div>
       </div>
       <form id="unsubForm" novalidate>
         <p style="margin:0 0 14px; font-size:13.5px; color:#48546a;">
-          配信停止をご希望のメールアドレスをご入力のうえ、「配信を停止する」ボタンを押してください。
+          SMSの配信停止をご希望の電話番号をご入力のうえ、「SMSの配信を停止する」ボタンを押してください。
         </p>
         <div class="field">
-          <label class="lab" for="unsubEmail">メールアドレス<span class="tag">必須</span></label>
-          <input type="email" id="unsubEmail" autocomplete="email" placeholder="example@mail.com" maxlength="254" required>
+          <label class="lab" for="unsubPhone">電話番号<span class="tag">必須</span></label>
+          <input type="tel" id="unsubPhone" autocomplete="tel" inputmode="tel" placeholder="09012345678（ハイフンなし可）" maxlength="18" required>
           <p class="err" id="unsubErr" role="alert"></p>
         </div>
         <p class="send-error" id="unsubSendErr" role="alert" hidden></p>
         <div class="nav">
-          <button type="submit" class="btn btn-next" id="unsubBtn">配信を停止する</button>
+          <button type="submit" class="btn btn-next" id="unsubBtn">SMSの配信を停止する</button>
         </div>
       </form>
       <div id="unsubDone" hidden style="padding:24px 16px; text-align:center;">
-        <p style="font-weight:700; font-size:16px; margin:0 0 8px;">配信停止を受け付けました</p>
-        <p style="font-size:13.5px; color:#48546a; margin:0 0 16px;">手続きが完了するまで、行き違いでメールが届く場合がございます。あらかじめご了承ください。</p>
+        <p style="font-weight:700; font-size:16px; margin:0 0 8px;">SMSの配信停止を受け付けました</p>
+        <p style="font-size:13.5px; color:#48546a; margin:0 0 16px;">手続きが完了するまで、行き違いでSMSが届く場合がございます。あらかじめご了承ください。</p>
         <a href="index.html" class="link">トップページへ戻る</a>
       </div>
     </section>
@@ -48,7 +48,7 @@
   var ENTRY_ID = 'entry.1521304793';
 
   var form = document.getElementById('unsubForm');
-  var email = document.getElementById('unsubEmail');
+  var phone = document.getElementById('unsubPhone');
   var err = document.getElementById('unsubErr');
   var sendErr = document.getElementById('unsubSendErr');
   var btn = document.getElementById('unsubBtn');
@@ -56,21 +56,26 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var v = email.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
-      err.textContent = v ? 'メールアドレスの形を確認してください' : 'メールアドレスを入力してください';
-      email.setAttribute('aria-invalid', 'true');
-      email.focus();
+    // 全角数字・ハイフンを半角にし、数字だけ取り出してチェック
+    var raw = phone.value.trim().replace(/[０-９]/g, function (s) {
+      return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
+    }).replace(/[ー－―‐−]/g, '-');
+    var digits = raw.replace(/[^0-9]/g, '');
+
+    if (!/^0\d{9,10}$/.test(digits)) {
+      err.textContent = raw ? '電話番号の形を確認してください（ハイフンなし10〜11桁）' : '電話番号を入力してください';
+      phone.setAttribute('aria-invalid', 'true');
+      phone.focus();
       return;
     }
     err.textContent = '';
-    email.removeAttribute('aria-invalid');
+    phone.removeAttribute('aria-invalid');
     sendErr.hidden = true;
     btn.disabled = true;
     btn.textContent = '送信しています…';
 
     var body = new URLSearchParams();
-    body.append(ENTRY_ID, v);
+    body.append(ENTRY_ID, digits);
 
     fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: body })
       .then(function () {
@@ -79,7 +84,7 @@
       })
       .catch(function () {
         btn.disabled = false;
-        btn.textContent = '配信を停止する';
+        btn.textContent = 'SMSの配信を停止する';
         sendErr.textContent = '通信できませんでした。時間をおいてもう一度お試しください。';
         sendErr.hidden = false;
       });
