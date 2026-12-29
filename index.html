@@ -219,4 +219,31 @@
             ・協会からX Mileへの共有：入社の有無、入社日、入社8日目の在籍の有無、退職日（精算の確認のためだけに利用します）</p>
 <p>X Mileは、ご入力内容を協会への提供、提供の記録、お問い合わせ対応のためだけに利用します。協会へお渡しする前であれば、お申し込みを取りやめることができます。<br>
             <a href="https://www.xmile.co.jp/policy/01" target="_blank" rel="noopener">X Mile株式会社の個人情報保護方針</a></p>
-            <label class="agree"><input type="checkbox" id="consent" aria-describedby="consent-err">上記
+<label class="agree"><input type="checkbox" id="consent" aria-describedby="consent-err">上記の内容を確認し、私の情報が提供・共有されることに同意します</label>
+            <p class="err" id="consent-err" role="alert"></p>
+          </div>
+          <p class="send-error" id="sendError" role="alert" hidden></p>
+        </section>
+
+        <div class="nav">
+          <button type="button" class="btn btn-back" id="back" hidden>戻る</button>
+          <button type="submit" class="btn btn-next" id="next">次へ進む ›</button>
+        </div>
+      </form>
+      <!-- 追加：当社の住所と問い合わせ先 -->
+      <div style="font-size:0.8em; padding:16px; border-top:1px solid #eee; color:#555;">
+        <strong>運営会社（お問い合わせ先）：X Mile株式会社</strong><br>
+        住所：〒160-0022 東京都新宿区新宿6-27-30 新宿イーストサイドスクエア W7F<br>
+        お問い合わせ：kenshoku-career@xmile.co.jp
+      </div>
+    </section>
+  </main>
+  <div style="text-align:center; padding:16px 12px 0; font-size:12.5px;">
+    <a href="unsubscribe.html" style="color:#55617a; text-decoration:underline;">配信停止・お問い合わせフォーム</a>
+  </div>
+  <footer>X Mile株式会社（クロスワーク） × TEAM-X株式会社（KENSETSU-X）</footer>
+</div>
+<div class="cta" id="cta" hidden><button type="button" class="btn btn-next to-form">無料で相談する（約1分）</button></div>
+<script src="form.js"></script>
+</body>
+</html>
